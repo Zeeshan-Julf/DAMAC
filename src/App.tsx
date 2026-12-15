@@ -3,7 +3,11 @@ import {BookingModal} from './components/BookingModal';
 import {CallClarificationSection} from './components/CallClarificationSection';
 import {StickyNav} from './components/StickyNav';
 import {BROCHURE_PAGES} from './data/brochurePages';
-import {initMetaPixel, trackDowntownEvent} from './lib/metaPixel';
+import {
+  hasDowntownEventFired,
+  initMetaPixel,
+  trackDowntownEvent,
+} from './lib/metaPixel';
 
 const SCROLL_KEYS = new Set([
   'ArrowDown',
@@ -210,12 +214,19 @@ export default function App() {
       const currentProgress = getBrochureProgress();
 
       // 50% brochure content milestone (manual downward scroll crossing 50%)
-      if (lastProgressRef.current < 0.5 && currentProgress >= 0.5) {
+      if (
+        !hasDowntownEventFired('Downtown_Brochure50Percent') &&
+        lastProgressRef.current < 0.5 &&
+        currentProgress >= 0.5
+      ) {
         trackDowntownEvent('Downtown_Brochure50Percent');
       }
 
       // 100% bottom milestone including the final Call Now section
-      if (isAtDocumentBottom()) {
+      if (
+        !hasDowntownEventFired('Downtown_Brochure100Percent') &&
+        isAtDocumentBottom()
+      ) {
         trackDowntownEvent('Downtown_Brochure100Percent');
       }
 
