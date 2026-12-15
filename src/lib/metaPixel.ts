@@ -113,6 +113,7 @@ export function initMetaPixel(): boolean {
   try {
     ensureFbqQueue();
     if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+      window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
       window.fbq('init', META_PIXEL_ID);
       state.initialized = true;
       return true;
