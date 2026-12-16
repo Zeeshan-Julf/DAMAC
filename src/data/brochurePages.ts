@@ -230,10 +230,10 @@ export const BROCHURE_PAGES: BrochurePage[] = [
   },
   {
     pageNumber: 31,
-    src: '/assets/aistudio/page_31_93efc048.webp',
+    src: '/assets/aistudio/3BHK_BREAKDOWN_8e794426.webp',
     width: 1100,
     height: 734,
-    alt: 'Cost Breakdown: Yearly Rent AED 180,000, DEWA Deposit AED 2,155, Security Deposit AED 9,000, Smart Gas Services AED 867.50, Chiller Services AED 1,839, Agency Commission AED 9,000 + 5% VAT — brochure page 31 of 32',
+    alt: 'Rental Charges: Yearly Rent AED 180,000, Security Deposit AED 9,000 (Refundable), Agency Commission AED 9,000 + 5% VAT, additional utility charges apply — brochure page 31 of 32',
     isCostBreakdown: true,
   },
   {
