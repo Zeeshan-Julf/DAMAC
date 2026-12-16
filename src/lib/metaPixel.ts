@@ -5,7 +5,7 @@ export type DowntownCustomEvent =
   | 'Downtown_Brochure50Percent'
   | 'Downtown_Brochure100Percent'
   | 'Downtown_ViewChargesClick'
-  | 'Downtown_ViewingConfirm'
+  | 'Downtown_WhatsAppNow'
   | 'Downtown_CallNow';
 
 const ALLOWED_EVENTS: ReadonlySet<DowntownCustomEvent> = new Set<DowntownCustomEvent>([
@@ -13,7 +13,7 @@ const ALLOWED_EVENTS: ReadonlySet<DowntownCustomEvent> = new Set<DowntownCustomE
   'Downtown_Brochure50Percent',
   'Downtown_Brochure100Percent',
   'Downtown_ViewChargesClick',
-  'Downtown_ViewingConfirm',
+  'Downtown_WhatsAppNow',
   'Downtown_CallNow',
 ]);
 

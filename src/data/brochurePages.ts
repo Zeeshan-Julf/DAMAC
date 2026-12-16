@@ -10,11 +10,11 @@ export interface BrochurePage {
 export const WHATSAPP_NUMBER = '971556401662';
 export const PHONE_LINK = 'tel:+971556401662';
 
-export const WHATSAPP_VIEWING_MESSAGE =
-  "Hello, I'm interested in the furnished 3-bedroom apartment at DAMAC Distinction, Downtown Dubai. I have reviewed the rental charges and would like to arrange a viewing. Please share the availability.";
+export const WHATSAPP_MESSAGE =
+  "Hi, I'm interested in renting the 3-bedroom apartment at DAMAC Maison The Distinction, Downtown Dubai. I'd like to discuss this further.";
 
-export const WHATSAPP_VIEWING_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_VIEWING_MESSAGE
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  WHATSAPP_MESSAGE
 )}`;
 
 export const BROCHURE_PAGES: BrochurePage[] = [

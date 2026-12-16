@@ -1,5 +1,4 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {BookingModal} from './components/BookingModal';
 import {CallClarificationSection} from './components/CallClarificationSection';
 import {StickyNav} from './components/StickyNav';
 import {BROCHURE_PAGES} from './data/brochurePages';
@@ -23,7 +22,6 @@ const SCROLL_KEYS = new Set([
 const BOTTOM_TOLERANCE_PX = 16;
 
 export default function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [barOffset, setBarOffset] = useState(72);
 
   const headerRef = useRef<HTMLElement | null>(null);
@@ -302,21 +300,8 @@ export default function App() {
     scrollToCostBreakdown();
   };
 
-  const handleBookViewingClick = () => {
-    // Do NOT trigger Downtown_ViewingConfirm when opening the popup
-    setIsModalOpen(true);
-  };
-
-  const handleConfirmViewing = () => {
-    trackDowntownEvent('Downtown_ViewingConfirm');
-  };
-
-  const handleReviewChargesFromModal = () => {
-    setIsModalOpen(false);
-    // Slight delay allows body overflow to unlock before scrolling
-    window.setTimeout(() => {
-      scrollToCostBreakdown();
-    }, 30);
+  const handleWhatsAppNowClick = () => {
+    trackDowntownEvent('Downtown_WhatsAppNow');
   };
 
   const handleCallClarificationClick = () => {
@@ -327,15 +312,8 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#0f172a]">
       <StickyNav
         headerRef={headerRef}
-        onBookViewingClick={handleBookViewingClick}
+        onWhatsAppClick={handleWhatsAppNowClick}
         onViewChargesClick={handleViewChargesClick}
-      />
-
-      <BookingModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onConfirmViewing={handleConfirmViewing}
-        onReviewCharges={handleReviewChargesFromModal}
       />
 
       <main>
